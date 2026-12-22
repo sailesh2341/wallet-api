@@ -1,0 +1,9 @@
+# Local databases (if SQLite persistence is added)
+*.db
+*.db-shm
+*.db-wal
+
+# Go build/test outputs
+/wallet-api
+*.test
+coverage.out
