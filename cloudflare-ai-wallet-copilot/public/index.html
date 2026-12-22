@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a17" />
+  <meta name="description" content="PaisaPilot is an AI-powered personal finance copilot built on Cloudflare Workers AI." />
+  <title>PaisaPilot — Your money, made clearer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">₹</span><span>PaisaPilot<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span>✳</span> AI Copilot</button>
+      <button class="nav-item" id="show-transactions"><span>↗</span> Transactions</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">◈</span><div><strong>Your data stays yours</strong><small>Private session memory powered by Cloudflare Durable Objects.</small></div></div>
+        <div class="profile-row"><div class="avatar">S</div><div><strong>My workspace</strong><small>Personal finance</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL FINANCE / AI ASSISTANT</div><h1>Your money, made clearer.</h1></div>
+        <div class="top-actions"><span class="status"><i></i> AI online</span><button class="icon-button" id="clear-chat" title="Clear conversation">↺</button></div>
+      </header>
+
+      <section class="dashboard">
+        <div class="metric-card"><div class="metric-top"><span>Tracked spending</span><span class="metric-icon">↗</span></div><div class="metric-value" id="total-spend">₹0</div><div class="metric-foot">Across your tracked transactions</div></div>
+        <div class="metric-card"><div class="metric-top"><span>Monthly budget</span><span class="metric-icon">◎</span></div><div class="metric-value" id="monthly-budget">₹30,000</div><div class="progress-track"><div class="progress-fill" id="budget-progress"></div></div><div class="metric-foot" id="budget-caption">Budget utilization</div></div>
+        <div class="metric-card"><div class="metric-top"><span>Savings target</span><span class="metric-icon">✧</span></div><div class="metric-value" id="savings-goal">₹10,000</div><div class="metric-foot">Your monthly savings goal</div></div>
+      </section>
+
+      <section class="workspace">
+        <div class="chat-panel">
+          <div class="chat-heading"><div class="assistant-avatar">✳</div><div><strong>PaisaPilot</strong><small>Your personal finance copilot</small></div><span class="powered">LLAMA 3.3 · WORKERS AI</span></div>
+          <div class="messages" id="messages">
+            <div class="welcome" id="welcome">
+              <div class="welcome-spark">✳</div><div class="welcome-kicker">A LITTLE MORE CLARITY. A LOT MORE CONTROL.</div>
+              <h2>Hey there. Let's make<br>your money <em>work smarter.</em></h2>
+              <p>Ask me where your money goes, set a budget, or find a practical way to save more. I remember our conversation, so you can pick up right where you left off.</p>
+              <div class="suggestions">
+                <button class="suggestion" data-prompt="Break down my spending by category."><span>◷</span><b>Where did my money go?</b><small>See a category-wise breakdown</small></button>
+                <button class="suggestion" data-prompt="Help me create a realistic monthly budget."><span>◎</span><b>Build my monthly budget</b><small>Create a plan I can stick to</small></button>
+                <button class="suggestion" data-prompt="What are three realistic ways I can save more?"><span>✧</span><b>Find ways to save</b><small>Spot opportunities to save</small></button>
+              </div>
+            </div>
+          </div>
+          <form class="composer" id="chat-form"><textarea id="message-input" rows="1" maxlength="2000" placeholder="Ask anything about your money..." required></textarea><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></form>
+          <div class="composer-note">PaisaPilot can make mistakes. Verify important financial decisions. · Demo data is clearly labelled.</div>
+        </div>
+
+        <aside class="right-rail">
+          <div class="rail-card budget-card"><div class="rail-title"><div><span class="rail-kicker">YOUR PLAN</span><h3>Budget settings</h3></div><span class="rail-symbol">⌁</span></div>
+            <label for="budget-input">Monthly spending budget (₹)</label><input id="budget-input" type="number" min="0" step="500" value="30000">
+            <label for="goal-input">Monthly savings goal (₹)</label><input id="goal-input" type="number" min="0" step="500" value="10000">
+            <button class="save-button" id="save-profile">Save my plan <span>→</span></button><div class="save-feedback" id="save-feedback"></div>
+          </div>
+          <div class="rail-card transactions-card"><div class="rail-title"><div><span class="rail-kicker">RECENT ACTIVITY</span><h3>Transactions</h3></div><button class="text-button" id="add-transaction-toggle">+ Add</button></div>
+            <form class="transaction-form hidden" id="transaction-form"><input id="merchant-input" placeholder="Merchant" required><div class="form-row"><input id="category-input" placeholder="Category" required><input id="amount-input" type="number" min="1" placeholder="₹ amount" required></div><button class="save-button" type="submit">Add transaction</button></form>
+            <div class="transaction-list" id="transaction-list"></div><div class="demo-note">Sample data for demonstration · Add your own entries above.</div>
+          </div>
+          <div class="rail-footer"><span>BUILT ON CLOUDFLARE</span><span>Workers · Durable Objects · AI</span></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
