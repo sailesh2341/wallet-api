@@ -25,12 +25,10 @@
       }
     ]
   },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": [
-        "FinanceAgent"
-      ]
+  "exports": {
+    "FinanceAgent": {
+      "type": "durable-object",
+      "storage": "sqlite"
     }
-  ]
+  }
 }
