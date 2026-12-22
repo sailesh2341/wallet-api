@@ -3,19 +3,34 @@
   "name": "paisa-pilot-ai",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-21",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
-  "ai": { "binding": "AI" },
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
   "durable_objects": {
     "bindings": [
-      { "name": "FINANCE_AGENT", "class_name": "FinanceAgent" }
+      {
+        "name": "FINANCE_AGENT",
+        "class_name": "FinanceAgent"
+      }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["FinanceAgent"] }
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "FinanceAgent"
+      ]
+    }
   ]
 }
